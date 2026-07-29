@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api from "../api/axios";
+import api, { assetUrl } from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import StatusBadge from "../components/StatusBadge";
 
@@ -103,7 +103,7 @@ const UniversityDashboard = () => {
             {students.map((s) => (
               <tr key={s._id} className="border-t">
                 <td className="p-3">
-                  <img src={s.photoUrl} alt={s.fullNameEn} className="w-10 h-14 object-cover rounded" />
+                  <img src={assetUrl(s.photoUrl)} alt={s.fullNameEn} className="w-10 h-14 object-cover rounded" />
                 </td>
                 <td className="p-3">{s.fullNameEn}</td>
                 <td className="p-3">{s.studentId}</td>
